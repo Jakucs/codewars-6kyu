@@ -1,17 +1,21 @@
 function tribonacci(signature, n) {
-
-    let newSignature = []
-    newSignature.push(signature[0])
-    newSignature.push(signature[1])
-    newSignature.push(signature[2])
+    let newArray = []
+    newArray.push(signature[0])
+    newArray.push(signature[1])
+    newArray.push(signature[2])
+    if(n<2){
+        return signature.slice(0, n)
+    }
 
     for(let i = 0; i < n; i++){
-        let number = 0;
         if(i>2){
-            newSignature.push(newSignature[i-1] + newSignature[i-2] + newSignature[i-3])
+            newArray.push((newArray[i-3] + newArray[i-2] + newArray[i-1]))
+
         }
+
     }
-    return newSignature
+    return newArray
+    
 }
 
 module.exports = tribonacci;
